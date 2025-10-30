@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>SVG画像一覧</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: sans-serif;
+  }
+  .image-container {
+    margin: 10px;
+    text-align: center;
+  }
+  img {
+    max-width: 200px;
+    height: auto;
+  }
+</style>
+</head>
+<body>
+
+<script>
+const urls = [
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq01/bookmark.svg",
+"https://www.mlit-data.jp/assets/figmaSvg/icon/bookmark/bookmarkIcon_Black.svg",
+"https://www.mlit-data.jp/assets/figmaSvg/icon/bookmark/bookmarkIcon_inversion.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq05/catalog.svg",
+"https://www.mlit-data.jp/assets/figmaSvg/icon/catalogList.svg",
+"https://www.mlit-data.jp/assets/figmaSvg/icon/conditionalSearchIcon.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq04/expoIcon.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq12/faq_list.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq01/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq04/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq05/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq06/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq10/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq11/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq13/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq14/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq15/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq16/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq19/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq20/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq21/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq22/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq27/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq28/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq29/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/helpcenter_main2/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/helpcenter_main3/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/helpcenter_useful2/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_long01/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_long02/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_long03/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_long04/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_long05/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_short01/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_short02/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_short03/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_short04/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_short05/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_short06/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_short07/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_short08/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_short09/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_short10/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_short11/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_short12/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_short13/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_short14/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_short15/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_short16/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_short17/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/movie_short18/guide.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq05/news.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq17/noimage.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq18/noimage.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq23/noimage.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq25/noimage.svg",
+"https://www.mlit-data.jp/assets/figmaSvg/icon/pageNextIcon.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq03/pinIcon.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq01/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq02/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq03/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq04/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq05/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq06/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq10/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq11/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq12/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq13/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq14/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq15/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq16/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq19/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq20/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq21/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq22/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq23/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq24/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq25/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq26/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq27/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq28/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/faq29/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/helpcenter_main2/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/helpcenter_main3/Q.svg",
+"https://www.mlit-data.jp/cms//api/v1/pages/_page/helpcenter_useful2/Q.svg",
+"https://www.mlit-data.jp/assets/figmaSvg/icon/searchIcon.svg",
+"https://www.mlit-data.jp/assets/figmaSvg/icon/checkbox/uncheckedIcon.svg",
+"https://www.mlit-data.jp/assets/figmaSvg/User.svg"
+];
+
+const seen = new Set();
+
+urls.forEach(url => {
+  const filename = url.split('/').pop();
+  if (!seen.has(filename)) {
+    seen.add(filename);
+    const container = document.createElement('div');
+    container.className = 'image-container';
+    const img = document.createElement('img');
+    img.src = url;
+    const caption = document.createElement('div');
+    caption.textContent = filename;
+    container.appendChild(img);
+    container.appendChild(caption);
+    document.body.appendChild(container);
+  }
+});
+</script>
+
+</body>
+</html>
